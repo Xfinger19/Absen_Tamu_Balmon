@@ -1,0 +1,42 @@
+{% extends "panel.html" %}
+{% block title %}Tamu {{ jenis }}{% endblock %}
+{% block content %}
+<div class="head">
+  <h1>Data Tamu {{ jenis|capitalize }}</h1>
+  <button type="button" class="btn light" id="tombol-edit">Edit</button>
+</div>
+<form class="filter">
+  <input type="search" name="cari" aria-label="Cari" placeholder="Cari nama atau instansi" value="{{ cari }}">
+  <input type="date" name="tanggal" aria-label="Tanggal" value="{{ tanggal or '' }}">
+  <button class="btn">Cari</button>
+  <button class="btn light" formaction="{{ url_for('excel', jenis=jenis) }}">Export Excel</button>
+  <a class="btn light" href="{{ url_for('tamu', jenis=jenis) }}?tanggal=">Semua tanggal</a>
+</form>
+<div class="card scroll">
+  <table id="tabel-tamu">
+    <thead><tr><th>Waktu</th><th>Nama</th><th>Instansi</th><th>Alamat</th><th>No. HP</th>{% if jenis == "layanan" %}<th>Layanan</th>{% endif %}<th>Keperluan</th><th>Pegawai</th><th class="aksi">Aksi</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr><td>{{ r.waktu_datang.strftime("%d/%m/%Y %H:%M") }}</td><td>{{ r.nama_lengkap }}</td><td>{{ r.instansi }}</td><td>{{ r.alamat }}</td><td>{{ r.no_hp }}</td>{% if jenis == "layanan" %}<td>{{ r.layanan }}</td>{% endif %}<td>{{ r.keperluan }}</td><td>{{ r.pegawai or "-" }}</td>
+        <td class="aksi">
+          <form method="post" action="{{ url_for('hapus_tamu', jenis=jenis, tid=r.id) }}" onsubmit="return confirm('Hapus data tamu ini?');">
+            <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+            <input type="hidden" name="cari" value="{{ cari }}">
+            <input type="hidden" name="tanggal" value="{{ tanggal or '' }}">
+            <button class="btn" style="background:#B42318;border-color:#B42318">Hapus</button>
+          </form>
+        </td></tr>
+    {% else %}
+      <tr><td colspan="9">Tidak ada data.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+<script>
+  document.getElementById("tombol-edit").addEventListener("click", function () {
+    var t = document.getElementById("tabel-tamu");
+    t.classList.toggle("edit");
+    this.textContent = t.classList.contains("edit") ? "Selesai edit" : "Edit";
+  });
+</script>
+{% endblock %}

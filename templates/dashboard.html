@@ -1,0 +1,42 @@
+{% extends "panel.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="head">
+  <h1>Hari Ini</h1>
+  {% if mode_uji %}
+  <form method="post" action="{{ url_for('hapus_uji') }}"
+        onsubmit="return confirm('Semua data tamu umum dan layanan akan dihapus permanen. Lanjutkan?');">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <button class="btn" style="background:#B42318;border-color:#B42318">Reset data</button>
+  </form>
+  {% endif %}
+</div>
+<div class="stats">
+  <div class="card">Total tamu<b>{{ jumlah_umum + jumlah_layanan }}</b></div>
+  <div class="card">Tamu umum<b>{{ jumlah_umum }}</b></div>
+  <div class="card">Tamu layanan<b>{{ jumlah_layanan }}</b></div>
+</div>
+<div class="columns">
+  <section class="card qr">
+    <h2>QR untuk tamu</h2>
+    {{ qr|safe }}
+    <a class="btn" href="{{ url_for('halaman_qr') }}">Tampilkan besar</a>
+  </section>
+  <div class="tables">
+    <section class="card scroll">
+      <h2>Tamu layanan terbaru</h2>
+      <table><thead><tr><th>Jam</th><th>Nama</th><th>Layanan</th><th>Petugas</th></tr></thead><tbody>
+      {% for r in layanan %}<tr><td>{{ r.waktu_datang.strftime("%H:%M") }}</td><td>{{ r.nama_lengkap }}</td><td>{{ r.layanan }}</td><td>{{ r.pegawai or "-" }}</td></tr>
+      {% else %}<tr><td colspan="4">Belum ada tamu hari ini.</td></tr>{% endfor %}
+      </tbody></table>
+    </section>
+    <section class="card scroll">
+      <h2>Tamu umum terbaru</h2>
+      <table><thead><tr><th>Jam</th><th>Nama</th><th>Keperluan</th><th>Pegawai</th></tr></thead><tbody>
+      {% for r in umum %}<tr><td>{{ r.waktu_datang.strftime("%H:%M") }}</td><td>{{ r.nama_lengkap }}</td><td>{{ r.keperluan }}</td><td>{{ r.pegawai }}</td></tr>
+      {% else %}<tr><td colspan="4">Belum ada tamu hari ini.</td></tr>{% endfor %}
+      </tbody></table>
+    </section>
+  </div>
+</div>
+{% endblock %}

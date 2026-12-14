@@ -1,0 +1,22 @@
+{% extends "panel.html" %}
+{% block title %}Log harian{% endblock %}
+{% block content %}
+<h1>Log Harian</h1>
+<p>Dashboard hanya menampilkan data hari ini. Data hari sebelumnya tetap tersimpan di sini.</p>
+<div class="card scroll">
+  <table>
+    <thead><tr><th>Tanggal</th><th>Tamu umum</th><th>Tamu layanan</th><th>Total</th><th>Excel</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr>
+        <td>{{ r.tgl[8:10] }}/{{ r.tgl[5:7] }}/{{ r.tgl[:4] }}{% if r.tgl == hari_ini %} (hari ini){% endif %}</td>
+        <td>{{ r.umum }}</td><td>{{ r.layanan }}</td><td>{{ r.umum + r.layanan }}</td>
+        <td><a class="btn light" href="{{ url_for('excel_harian', tanggal=r.tgl) }}">Unduh Excel</a></td>
+      </tr>
+    {% else %}
+      <tr><td colspan="5">Belum ada data.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

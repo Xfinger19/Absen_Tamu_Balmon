@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="mobile">
+  <header class="hero small">
+    <a href="{{ url_for('index') }}">&lsaquo; Kembali</a>
+    <h1>Buku Tamu {{ jenis|capitalize }}</h1>
+    <p>Langkah 2 dari 3. Tanda * wajib diisi.</p>
+  </header>
+  <main class="stack">
+    {% if errors %}<div class="alert" role="alert">{% for e in errors %}<div>{{ e }}</div>{% endfor %}</div>{% endif %}
+    <form method="post" class="stack tight">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <label>Nama lengkap *<input name="nama_lengkap" maxlength="100" required autocomplete="name" value="{{ form.nama_lengkap }}"></label>
+      <label>Instansi *<input name="instansi" maxlength="150" required placeholder="Tulis Pribadi jika perorangan" value="{{ form.instansi }}"></label>
+      <label>Alamat *<input name="alamat" maxlength="255" required value="{{ form.alamat }}"></label>
+      <label>No. HP *<input name="no_hp" type="tel" maxlength="20" required placeholder="08xxxxxxxxxx" value="{{ form.no_hp }}"></label>
+      {% if jenis == "layanan" %}
+      <label>Jenis layanan *
+        <select name="layanan_id" required>
+          <option value="">Pilih layanan</option>
+          {% for x in layanan %}<option value="{{ x.id }}" {% if form.layanan_id == x.id|string %}selected{% endif %}>{{ x.nama }}</option>{% endfor %}
+        </select>
+      </label>
+      {% endif %}
+      <label>Tujuan / keperluan *<textarea name="keperluan" maxlength="500" rows="2" required>{{ form.keperluan }}</textarea></label>
+      <label>Pegawai yang dituju {{ "*" if jenis == "umum" else "(opsional)" }}
+        <select name="pegawai_id" {% if jenis == "umum" %}required{% endif %}>
+          <option value="">Pilih pegawai</option>
+          {% for p in pegawai %}<option value="{{ p.id }}" {% if form.pegawai_id == p.id|string %}selected{% endif %}>{{ p.nama }}</option>{% endfor %}
+        </select>
+      </label>
+      <button class="btn">Kirim data</button>
+    </form>
+  </main>
+</div>
+{% endblock %}

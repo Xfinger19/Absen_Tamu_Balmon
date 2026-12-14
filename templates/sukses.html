@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="mobile done">
+  <div class="check" aria-hidden="true">&#10003;</div>
+  <h1>Terima kasih</h1>
+  <p>Data kunjungan Anda sudah tercatat. Silakan menunggu, petugas akan melayani Anda.</p>
+  <a class="btn light" href="{{ url_for('index') }}">Selesai</a>
+</div>
+{% endblock %}

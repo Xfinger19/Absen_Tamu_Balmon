@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="mobile">
+  <header class="hero"><h1>Selamat Datang di Balmon Mataram</h1><p>Buku tamu digital</p></header>
+  <main class="stack">
+    <h2>Apa keperluan Anda?</h2>
+    <a class="choice" href="{{ url_for('absen', jenis='umum') }}"><strong>Tamu Umum</strong><span>Rapat, koordinasi, antar surat</span></a>
+    <a class="choice primary" href="{{ url_for('absen', jenis='layanan') }}"><strong>Layanan</strong><span>Perizinan radio, ujian, sertifikasi, pengaduan</span></a>
+  </main>
+  <footer><a href="{{ url_for('login') }}">Masuk admin</a></footer>
+</div>
+{% endblock %}

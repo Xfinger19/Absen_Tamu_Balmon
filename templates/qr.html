@@ -1,0 +1,11 @@
+{% extends "panel.html" %}
+{% block title %}QR Pengunjung{% endblock %}
+{% block content %}
+<h1 class="noprint">QR Pengunjung</h1>
+<section class="card qr big">
+  <h2>Scan untuk mengisi buku tamu</h2>
+  {{ qr|safe }}
+  <p>{{ url }}</p>
+</section>
+<button class="btn noprint" onclick="window.print()">Cetak QR</button>
+{% endblock %}
