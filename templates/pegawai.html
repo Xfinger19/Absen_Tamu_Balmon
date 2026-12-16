@@ -2,7 +2,7 @@
 {% block title %}Pegawai{% endblock %}
 {% block content %}
 <h1>Pegawai yang Dituju</h1>
-<p>Hanya pegawai berstatus Aktif yang muncul di form tamu.</p>
+<p>Pegawai dengan status <span class="badge on">Tampil</span> muncul di form tamu. Yang <span class="badge off">Disembunyikan</span> tidak muncul, tapi datanya tetap tersimpan dan bisa ditampilkan lagi kapan saja.</p>
 <form method="post" class="card filter">
   <input type="hidden" name="csrf" value="{{ csrf_token() }}">
   <input name="nama" aria-label="Nama" placeholder="Nama lengkap" maxlength="100" required>
@@ -19,10 +19,10 @@
     <thead><tr><th>Nama</th><th>Jabatan</th><th>Untuk</th><th>Status</th><th>Aksi</th></tr></thead>
     <tbody>
     {% for p in rows %}
-      <tr><td>{{ p.nama }}</td><td>{{ p.jabatan }}</td><td>{{ p.kategori|capitalize }}</td><td>{{ "Aktif" if p.aktif else "Nonaktif" }}</td>
+      <tr><td>{{ p.nama }}</td><td>{{ p.jabatan }}</td><td>{{ p.kategori|capitalize }}</td><td>{% if p.aktif %}<span class="badge on">Tampil di form</span>{% else %}<span class="badge off">Disembunyikan</span>{% endif %}</td>
         <td><form method="post" action="{{ url_for('ubah_status_pegawai', pid=p.id) }}">
           <input type="hidden" name="csrf" value="{{ csrf_token() }}">
-          <button class="btn light">{{ "Nonaktifkan" if p.aktif else "Aktifkan" }}</button>
+          {% if p.aktif %}<button class="btn light" onclick="return confirm('Sembunyikan {{ p.nama|e }} dari form tamu?');">Sembunyikan dari form</button>{% else %}<button class="btn">Tampilkan di form</button>{% endif %}
         </form></td></tr>
     {% endfor %}
     </tbody>
