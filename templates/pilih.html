@@ -1,7 +1,14 @@
 {% extends "base.html" %}
 {% block body %}
 <div class="mobile">
-  <header class="hero"><h1>Selamat Datang di Balmon Mataram</h1><p>Buku tamu digital</p></header>
+  <header class="hero">
+    <div class="logo-bar">
+      <img src="{{ url_for('static', filename='img/balmon_logo.png') }}" alt="Balmon Mataram" onerror="this.remove()">
+      <img src="{{ url_for('static', filename='img/komdigi_logo.png') }}" alt="Komdigi" onerror="this.remove()">
+      <img src="{{ url_for('static', filename='img/djid_logo.png') }}" alt="Direktorat Jenderal Infrastruktur Digital" onerror="this.remove()">
+    </div>
+    <h1>Selamat Datang di Balmon Mataram</h1><p>Buku tamu digital</p>
+  </header>
   <main class="stack">
     <h2>Apa keperluan Anda?</h2>
     <a class="choice" href="{{ url_for('absen', jenis='umum') }}"><strong>Tamu Umum</strong><span>Rapat, koordinasi, antar surat</span></a>

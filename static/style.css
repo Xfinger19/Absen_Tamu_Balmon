@@ -144,3 +144,50 @@ body:has(.mobile) { background:#E9E4D8; }
 .mobile.done { background:radial-gradient(circle at 50% 0%, rgba(242,176,30,.25), transparent 55%), linear-gradient(165deg,#071C33,#0B2A4A 60%,#10447A); }
 .mobile.done .btn.light { background:#F2B01E; color:#0B2A4A; border-color:#F2B01E; }
 .check { width:96px; height:96px; display:flex; align-items:center; justify-content:center; border:2px solid #F2B01E; border-radius:50%; font-size:48px; }
+
+/* ===== Header navy + pita logo putih (logo tetap jelas) ===== */
+.mobile .hero {
+  background:
+    radial-gradient(circle at 105% 30%, rgba(242,176,30,.26), transparent 40%),
+    repeating-radial-gradient(circle at 105% 30%, transparent 0 26px, rgba(255,255,255,.055) 26px 27.5px),
+    linear-gradient(165deg,#061A30 0%,#0A2745 55%,#0F3D70 100%);
+  color:#fff; padding:0 28px 40px; gap:10px; border-bottom:0;
+}
+.mobile .hero::after { left:0; right:0; height:4px; background:linear-gradient(90deg,#F2B01E 0%,#F2B01E 40%,#1257A8 100%); }
+.mobile .hero h1 { color:#fff; font-size:32px; line-height:1.15; max-width:15ch; margin-top:12px; }
+.mobile .hero p { color:#F2B01E; display:flex; align-items:center; gap:10px; }
+.mobile .hero p::before { content:""; width:26px; height:2px; background:#F2B01E; }
+.mobile .hero.small { padding:26px 28px 24px; }
+.mobile .hero.small h1 { font-size:26px; max-width:none; margin-top:0; }
+.mobile .hero.small p { color:#C9D8EA; }
+.mobile .hero.small p::before { display:none; }
+.mobile .hero a { color:#F2B01E; font-weight:600; text-decoration:none; }
+
+/* ===== Pita logo putih di atas header, urutan: Komdigi, DJID, Balmon ===== */
+.logo-bar { order:-2; display:flex; align-items:center; justify-content:flex-start; gap:18px; margin:0 -28px 14px; padding:16px 28px; background:#fff; box-shadow:0 6px 18px rgba(0,0,0,.18); }
+.logo-bar img { height:min(58px, calc((100vw - 92px) / 5.12)); width:auto; object-fit:contain; display:block; }
+@media (min-width:481px) { .logo-bar img { height:66px; } }
+.logo-bar img[src*="komdigi"] { order:1; }
+.logo-bar img[src*="djid"] { order:2; }
+.logo-bar img[src*="balmon"] { order:3; }
+
+/* ===== Kartu pilihan: ikon bulat ===== */
+.mobile main h2 { display:flex; align-items:center; gap:10px; }
+.mobile main h2::after { content:""; flex:1; height:1px; background:linear-gradient(90deg,#E2D4AC,transparent); }
+.choice { padding-left:96px; min-height:116px; justify-content:center; }
+.choice::before {
+  content:""; position:absolute; left:24px; top:50%; transform:translateY(-50%);
+  width:52px; height:52px; border-radius:16px; background-repeat:no-repeat; background-position:center; background-size:28px;
+}
+.choice:not(.primary)::before {
+  background-color:#F4EBCB;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B2A4A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='10' cy='7' r='4'/%3E%3Cpath d='M21 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75'/%3E%3C/svg%3E");
+}
+.choice.primary::before {
+  background-color:rgba(242,176,30,.18); box-shadow:inset 0 0 0 1px rgba(242,176,30,.55);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F2B01E' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 3v5h5M9 13h6M9 17h4'/%3E%3C/svg%3E");
+}
+
+/* ===== Footer ===== */
+.mobile footer { display:flex; flex-direction:column; align-items:center; gap:14px; }
+.mobile footer::after { content:"Balai Monitor Spektrum Frekuensi Radio Mataram"; order:-1; max-width:34ch; text-align:center; font-size:10px; line-height:1.5; letter-spacing:.14em; text-transform:uppercase; color:#8A6A12; }
